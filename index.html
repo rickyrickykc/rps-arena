@@ -3,78 +3,73 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPS ARENA</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<title>RPS ARENA | Esports</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090b10;color:#f5f2e9;
- font-family:Arial,sans-serif;min-height:100vh;
-}
-header{
- padding:22px 18px;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #28251d;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px}
-.logo span{color:#d9ad54}
-.tag{font-size:10px;color:#d9ad54;letter-spacing:3px}
-.wallet{
- background:#191812;border:1px solid #a9823d;
- padding:10px 14px;border-radius:12px;color:#f0c66c;
- font-weight:bold;font-size:13px;
-}
-main{max-width:650px;margin:auto;padding:25px 18px}
-.hero{text-align:center;padding:25px 5px}
-.hero small{color:#d9ad54;letter-spacing:3px}
-h1{font-size:34px;margin:12px 0}
-.hero p{color:#999;font-size:14px;line-height:1.6}
-.panel{
- background:linear-gradient(145deg,#17191e,#101115);
- border:1px solid #34302a;border-radius:18px;
- padding:20px;margin:18px 0;
-}
-.panel h2{font-size:16px;margin:0 0 18px}
-.stakes{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.stake{
- background:#24252a;border:1px solid #45413a;
- color:#eee;padding:14px 3px;border-radius:10px;
- font-weight:bold;cursor:pointer;
-}
-.stake.active{border-color:#e5b957;background:#3a2d17;color:#f5c96d}
-button{font-family:inherit}
-.primary{
- width:100%;padding:17px;border:0;border-radius:12px;
- background:linear-gradient(100deg,#a8792e,#f0cf79);
- color:#17120a;font-size:15px;font-weight:900;
- cursor:pointer;margin-top:16px;
-}
-.primary:disabled{opacity:.5}
-.secondary{
- background:#27282d;color:#eee;border:1px solid #555;
- border-radius:10px;padding:12px 18px;cursor:pointer;
-}
-.info{display:flex;justify-content:space-between;color:#aaa;font-size:13px;margin:12px 0}
-.gold{color:#eac16c}
+body{margin:0;background:#080b16;color:#f5f7ff;font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+header{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;background:#101426;border-bottom:1px solid #252d48}
+.logo{font-size:24px;font-weight:1000;letter-spacing:2px}
+.logo span{color:#38bdf8}
+.tag{font-size:9px;color:#8c9ab8;letter-spacing:3px;margin-top:4px}
+.wallet{background:#1b2440;border:1px solid #405b9b;border-radius:12px;padding:11px;color:#7dd3fc;font-weight:bold;font-size:13px}
+main{max-width:680px;margin:auto;padding:18px}
+.hero{text-align:center;padding:30px 8px 23px}
+.kicker{color:#38bdf8;font-size:11px;font-weight:bold;letter-spacing:4px}
+h1{font-size:36px;margin:13px 0 8px;letter-spacing:-1px}
+h1 span{color:#38bdf8}
+.hero p{color:#8f9bb7;font-size:13px;line-height:1.7}
+.panel{background:linear-gradient(145deg,#151d34,#0e1426);border:1px solid #293656;border-radius:17px;padding:19px;margin:15px 0;box-shadow:0 10px 35px #0004}
+.panel h2{font-size:16px;margin:0 0 16px}
+.profile{display:flex;align-items:center;gap:13px}
+.avatar{width:55px;height:55px;border-radius:16px;background:linear-gradient(135deg,#1769ae,#792ce0);display:grid;place-items:center;font-size:27px}
+.profile strong{font-size:15px}
+.muted{font-size:11px;color:#8d9ab7;margin-top:5px}
+.level{margin-left:auto;text-align:right;color:#70d5ff;font-weight:bold;font-size:12px}
+.progress{height:5px;background:#27324c;border-radius:10px;margin-top:8px;overflow:hidden}
+.progress div{height:100%;width:65%;background:linear-gradient(90deg,#2485ff,#b45bff)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.stat{background:#0c1325;border:1px solid #283654;border-radius:11px;padding:12px 5px;text-align:center}
+.stat strong{display:block;font-size:19px;color:#73d5ff}
+.stat small{font-size:10px;color:#8d9ab7}
+.rooms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.room{background:#0d1529;border:1px solid #334260;color:white;border-radius:12px;padding:15px 8px;text-align:center}
+.room.active{border:1px solid #38bdf8;background:#14294a;box-shadow:0 0 15px #168bff22}
+.room b{display:block;font-size:21px;color:#78d8ff}
+.room small{color:#8291af;font-size:10px}
+.primary{width:100%;border:0;border-radius:12px;padding:17px;background:linear-gradient(100deg,#087eea,#7139ed);color:white;font-weight:900;letter-spacing:1px;margin-top:16px;box-shadow:0 6px 22px #176cff40}
+.primary:disabled{opacity:.45}
+.info{display:flex;justify-content:space-between;font-size:12px;color:#95a3bf;margin:12px 0}
+.info b{color:#eaf3ff}
 #match,#game{display:none;text-align:center}
-.search-icon{font-size:55px;margin:20px}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.choice{
- background:#25262b;border:1px solid #555;border-radius:15px;
- padding:18px 4px;color:white;font-size:36px;cursor:pointer;
-}
-.choice span{display:block;font-size:11px;margin-top:8px;color:#d9ad54}
+.searching{width:90px;height:90px;border:2px solid #263d67;border-top-color:#42c5ff;border-right-color:#a855f7;border-radius:50%;margin:24px auto;display:grid;place-items:center;font-size:36px;animation:spin 1.3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{font-size:12px;color:#73d5ff;min-height:22px}
+.vsrow{display:flex;align-items:center;justify-content:space-around;margin:20px 0}
+.player{text-align:center}
+.player .face{width:65px;height:65px;border-radius:18px;background:#1b2b4b;border:1px solid #3c5687;display:grid;place-items:center;font-size:30px;margin:auto auto 9px}
+.player small{color:#9ba9c5;font-size:11px}
+.vs{font-weight:1000;font-size:25px;color:#a78bfa}
+.score{font-size:32px;font-weight:900;color:#75d6ff;margin:15px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:19px}
+.choice{background:#121e37;border:1px solid #344b75;border-radius:14px;color:white;padding:17px 3px;font-size:34px}
+.choice span{display:block;font-size:10px;color:#8fdfff;margin-top:8px;font-weight:bold}
 .choice:disabled{opacity:.4}
-.score{font-size:28px;color:#f0c66c;font-weight:bold;margin:15px}
-.status{color:#c7a65e;font-size:13px;min-height:22px}
-.history{color:#aaa;font-size:12px;line-height:1.9}
-footer{text-align:center;padding:25px;color:#666;font-size:11px}
+.secondary{border:1px solid #405477;background:#17233c;color:#dceaff;border-radius:10px;padding:12px 18px;margin-top:12px}
+.rankrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #26324b;font-size:12px}
+.rankrow:last-child{border:0}
+.rankrow b{color:#75d5ff}
+.notice{font-size:10px;color:#7786a5;text-align:center;line-height:1.6}
+footer{text-align:center;padding:23px;color:#53617e;font-size:10px}
 </style>
 </head>
 <body>
 <header>
  <div>
   <div class="logo">RPS <span>ARENA</span></div>
-  <div class="tag">GLOBAL BATTLE</div>
+  <div class="tag">COMPETE • CONQUER • DOMINATE</div>
  </div>
  <div class="wallet">🪙 <span id="balance">1000</span></div>
 </header>
@@ -82,106 +77,116 @@ footer{text-align:center;padding:25px;color:#666;font-size:11px}
 <main>
 <section id="home">
  <div class="hero">
-  <small>THE ULTIMATE CHALLENGE</small>
-  <h1>Entra na Arena.</h1>
-  <p>Desafia adversários, conquista vitórias e sobe no ranking.</p>
+  <div class="kicker">WELCOME TO THE BATTLEFIELD</div>
+  <h1>PLAY TO <span>DOMINATE.</span></h1>
+  <p>Entra na arena. Desafia os teus limites.<br>Conquista o teu lugar entre os melhores.</p>
  </div>
 
  <div class="panel">
-  <h2>⚔️ Escolhe a tua sala</h2>
-  <div class="stakes">
-   <button class="stake active" data-value="50">50</button>
-   <button class="stake" data-value="100">100</button>
-   <button class="stake" data-value="250">250</button>
-   <button class="stake" data-value="500">500</button>
+  <div class="profile">
+   <div class="avatar">⚡</div>
+   <div>
+    <strong>ARENA PLAYER</strong>
+    <div class="muted">Jogador • Iniciante</div>
+    <div class="progress"><div></div></div>
+   </div>
+   <div class="level">LEVEL 01</div>
   </div>
-  <div class="info">
-   <span>Entrada por jogador</span>
-   <strong class="gold" id="entry">50 fichas</strong>
+  <div class="stats">
+   <div class="stat"><strong id="wins">0</strong><small>VITÓRIAS</small></div>
+   <div class="stat"><strong id="losses">0</strong><small>DERROTAS</small></div>
+   <div class="stat"><strong id="matches">0</strong><small>PARTIDAS</small></div>
   </div>
-  <div class="info">
-   <span>Prémio potencial</span>
-   <strong class="gold" id="prize">100 fichas</strong>
-  </div>
-  <button class="primary" id="find">ENCONTRAR ADVERSÁRIO</button>
  </div>
 
  <div class="panel">
-  <h2>🏆 A tua Arena</h2>
-  <div class="info"><span>Modo de jogo</span><strong>1 vs 1</strong></div>
-  <div class="info"><span>Formato</span><strong>Melhor de 3</strong></div>
-  <div class="info"><span>Adversários</span><strong>Multiplayer em desenvolvimento</strong></div>
+  <h2>⚔️ SELECT YOUR BATTLE</h2>
+  <div class="rooms">
+   <button class="room active" data-value="50"><b>50</b><small>FICHAS · ENTRY</small></button>
+   <button class="room" data-value="100"><b>100</b><small>FICHAS · ENTRY</small></button>
+   <button class="room" data-value="250"><b>250</b><small>FICHAS · ENTRY</small></button>
+   <button class="room" data-value="500"><b>500</b><small>FICHAS · ENTRY</small></button>
+  </div>
+  <div class="info"><span>Entrada</span><b id="entry">50 fichas</b></div>
+  <div class="info"><span>Prémio potencial</span><b id="prize">100 fichas</b></div>
+  <button class="primary" id="find">⚡ FIND OPPONENT</button>
  </div>
+
+ <div class="panel">
+  <h2>🏆 GLOBAL LEADERBOARD</h2>
+  <div class="rankrow"><span>🥇 1. ShadowX</span><b>12.850 XP</b></div>
+  <div class="rankrow"><span>🥈 2. NovaKing</span><b>10.420 XP</b></div>
+  <div class="rankrow"><span>🥉 3. GhostPlay</span><b>9.780 XP</b></div>
+  <div class="rankrow"><span>4. ARENA PLAYER</span><b id="xp">0 XP</b></div>
+  <p class="notice">Classificação ilustrativa. Ainda não está ligada a jogadores reais.</p>
+ </div>
+ <p class="notice">VERSÃO DEMO · FICHAS VIRTUAIS SEM VALOR MONETÁRIO</p>
 </section>
 
 <section id="match" class="panel">
- <div class="tag">RPS ARENA MATCHMAKING</div>
- <div class="search-icon">⚔️</div>
- <h2>A procurar adversário...</h2>
- <p class="status" id="searchStatus">A preparar demonstração.</p>
- <p style="color:#888;font-size:12px">Esta simulação não está ligada a jogadores reais.</p>
- <button class="secondary" id="cancel">Cancelar pesquisa</button>
+ <div class="kicker">GLOBAL MATCHMAKING</div>
+ <div class="searching">⚔️</div>
+ <h2>SEARCHING FOR OPPONENT</h2>
+ <p class="status" id="searchStatus">A preparar demonstração...</p>
+ <p class="notice">Adversário fictício nesta versão. Pesquisa global real ainda não ligada.</p>
+ <button class="secondary" id="cancel">CANCEL SEARCH</button>
 </section>
 
 <section id="game" class="panel">
- <div class="tag">MODO DE DEMONSTRAÇÃO</div>
- <h2>O teu confronto</h2>
- <div class="info"><span>Tu</span><strong>VS</strong><span>Adversário fictício</span></div>
+ <div class="kicker">BATTLE IN PROGRESS</div>
+ <div class="vsrow">
+  <div class="player"><div class="face">⚡</div><strong>YOU</strong><br><small>ARENA PLAYER</small></div>
+  <div class="vs">VS</div>
+  <div class="player"><div class="face">👾</div><strong>RIVAL</strong><br><small>DEMO PLAYER</small></div>
+ </div>
  <div class="score" id="score">0 — 0</div>
  <p class="status" id="gameStatus">Escolhe a tua jogada!</p>
  <div class="choices">
-  <button class="choice" data-choice="pedra">✊<span>PEDRA</span></button>
-  <button class="choice" data-choice="papel">✋<span>PAPEL</span></button>
-  <button class="choice" data-choice="tesoura">✌️<span>TESOURA</span></button>
+  <button class="choice" data-choice="pedra">✊<span>ROCK</span></button>
+  <button class="choice" data-choice="papel">✋<span>PAPER</span></button>
+  <button class="choice" data-choice="tesoura">✌️<span>SCISSORS</span></button>
  </div>
- <div class="info"><span>A tua jogada</span><strong id="yourMove">—</strong></div>
- <div class="info"><span>Jogada adversária</span><strong id="theirMove">—</strong></div>
- <button class="primary" id="next" style="display:none">PRÓXIMA RONDA</button>
- <button class="secondary" id="homeBtn" style="display:none">VOLTAR À ARENA</button>
+ <div class="info"><span>YOUR MOVE</span><b id="yourMove">—</b></div>
+ <div class="info"><span>RIVAL MOVE</span><b id="theirMove">—</b></div>
+ <button class="primary" id="next" style="display:none">NEXT ROUND</button>
+ <button class="secondary" id="homeBtn" style="display:none">BACK TO ARENA</button>
 </section>
-
-<div class="panel">
- <h2>📊 Estatísticas</h2>
- <div class="info"><span>Vitórias</span><strong id="wins">0</strong></div>
- <div class="info"><span>Derrotas</span><strong id="losses">0</strong></div>
- <div class="info"><span>Partidas</span><strong id="matches">0</strong></div>
-</div>
 </main>
-<footer>RPS ARENA © 2026 · VERSÃO DE DEMONSTRAÇÃO · FICHAS SEM VALOR MONETÁRIO</footer>
+<footer>RPS ARENA © 2026 · ESPORTS EDITION · DEMO</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 let balance=Number(localStorage.getItem('rpsBalance')||1000);
-let stake=50,wins=0,losses=0,matches=0;
-let myScore=0,opScore=0,round=0,busy=false;
+let stake=50,wins=0,losses=0,matches=0,xp=0;
+let mine=0,rival=0,round=0,busy=false,searchTimer;
 
 function update(){
  $('balance').textContent=balance;
  $('wins').textContent=wins;
  $('losses').textContent=losses;
  $('matches').textContent=matches;
+ $('xp').textContent=xp+' XP';
  localStorage.setItem('rpsBalance',balance);
 }
-document.querySelectorAll('.stake').forEach(btn=>{
+document.querySelectorAll('.room').forEach(btn=>{
  btn.onclick=()=>{
-  document.querySelectorAll('.stake').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.room').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   stake=Number(btn.dataset.value);
   $('entry').textContent=stake+' fichas';
   $('prize').textContent=(stake*2)+' fichas';
  };
 });
-
 $('find').onclick=()=>{
  if(balance<stake){alert('Saldo insuficiente!');return}
  $('home').style.display='none';
  $('match').style.display='block';
  $('searchStatus').textContent='A simular procura de adversário...';
- setTimeout(()=>{
+ searchTimer=setTimeout(()=>{
   if($('match').style.display==='none')return;
   $('match').style.display='none';
   $('game').style.display='block';
-  myScore=0;opScore=0;round=0;
+  mine=0;rival=0;round=0;busy=false;
   $('score').textContent='0 — 0';
   $('gameStatus').textContent='Adversário de demonstração encontrado!';
   $('yourMove').textContent='—';
@@ -192,32 +197,31 @@ $('find').onclick=()=>{
  },1800);
 };
 $('cancel').onclick=()=>{
+ clearTimeout(searchTimer);
  $('match').style.display='none';
  $('home').style.display='block';
 };
-
-const names={pedra:'✊ Pedra',papel:'✋ Papel',tesoura:'✌️ Tesoura'};
+const labels={pedra:'✊ ROCK',papel:'✋ PAPER',tesoura:'✌️ SCISSORS'};
 function play(choice){
  if(busy)return;
  busy=true;
- const options=['pedra','papel','tesoura'];
- const opponent=options[Math.floor(Math.random()*3)];
+ let options=['pedra','papel','tesoura'];
+ let opponent=options[Math.floor(Math.random()*3)];
  round++;
- $('yourMove').textContent=names[choice];
- $('theirMove').textContent=names[opponent];
- let result='';
- if(choice===opponent)result='Empate!';
- else if(
-  (choice==='pedra'&&opponent==='tesoura')||
-  (choice==='papel'&&opponent==='pedra')||
-  (choice==='tesoura'&&opponent==='papel')
- ){myScore++;result='Ganhaste esta ronda!';}
- else{opScore++;result='Perdeste esta ronda!';}
- $('score').textContent=myScore+' — '+opScore;
- $('gameStatus').textContent=result;
+ $('yourMove').textContent=labels[choice];
+ $('theirMove').textContent=labels[opponent];
+ if(choice===opponent){
+  $('gameStatus').textContent='DRAW! Empate nesta ronda.';
+ }else if((choice==='pedra'&&opponent==='tesoura')||(choice==='papel'&&opponent==='pedra')||(choice==='tesoura'&&opponent==='papel')){
+  mine++;
+  $('gameStatus').textContent='ROUND WON! ⚡';
+ }else{
+  rival++;
+  $('gameStatus').textContent='ROUND LOST!';
+ }
+ $('score').textContent=mine+' — '+rival;
  document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
-
- if(myScore===2||opScore===2||round===3){
+ if(mine===2||rival===2||round===3){
   setTimeout(finish,900);
  }else{
   $('next').style.display='block';
@@ -230,22 +234,20 @@ $('next').onclick=()=>{
  $('next').style.display='none';
  $('yourMove').textContent='—';
  $('theirMove').textContent='—';
- $('gameStatus').textContent='Escolhe a próxima jogada!';
+ $('gameStatus').textContent='Choose your next move!';
  document.querySelectorAll('.choice').forEach(b=>b.disabled=false);
  busy=false;
 };
 function finish(){
  matches++;
- if(myScore>opScore){
-  balance+=stake;
-  wins++;
-  $('gameStatus').textContent='🏆 VITÓRIA! Ganhaste '+stake+' fichas.';
- }else if(opScore>myScore){
-  balance-=stake;
-  losses++;
-  $('gameStatus').textContent='Derrota nesta demonstração.';
+ if(mine>rival){
+  balance+=stake;wins++;xp+=100;
+  $('gameStatus').textContent='🏆 VICTORY! +'+stake+' fichas.';
+ }else if(rival>mine){
+  balance-=stake;losses++;
+  $('gameStatus').textContent='DEFEAT! Tenta novamente.';
  }else{
-  $('gameStatus').textContent='Empate! Sem alteração de fichas.';
+  $('gameStatus').textContent='DRAW! Sem alteração de fichas.';
  }
  update();
  $('homeBtn').style.display='block';
